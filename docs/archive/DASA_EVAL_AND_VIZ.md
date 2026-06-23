@@ -1,3 +1,5 @@
+> ⚠️ **ARCHIVED — historical record (pre-real-first transition).** Kept for provenance; not the current plan. See [ROADMAP.md](../../ROADMAP.md).
+
 # DASA evaluation and visualization
 
 ## Which script when

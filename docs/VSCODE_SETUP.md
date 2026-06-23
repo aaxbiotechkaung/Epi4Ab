@@ -348,7 +348,7 @@ The following scripts have warnings and 5-second delays:
 **Latest Commit:** `70b375c` - "Add comprehensive pipeline comparison and upstream HPC adaptations"
 
 **Key Files:**
-- `docs/PIPELINE_COMPARISON.md` - Comprehensive comparison document
+- `docs/archive/PIPELINE_COMPARISON.md` - Comprehensive comparison document (archived, historical)
 - `preprocess/scripts/extract_depth_freesasa.py` - FreeSASA replacement
 - `scripts/visualize_results.py` - Visualization tool
 - `.env.upstream_template` - Environment configuration template

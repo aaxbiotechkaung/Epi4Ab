@@ -2,15 +2,16 @@
 
 Last updated: 2026-06
 
-## Start here (current regression / DASA workflow)
+## Start here
 
-1. [docs/PIPELINE_QUICKSTART.md](docs/PIPELINE_QUICKSTART.md) — preprocess → Phase 1 → optional DASA
-2. [docs/ARTIFACT_LAYOUT.md](docs/ARTIFACT_LAYOUT.md) — plots hub on scratch (`epi4ab/plots/index.html`)
-3. [docs/STORAGE_AND_DRIVES.md](docs/STORAGE_AND_DRIVES.md) — Leonardo work vs scratch vs archive
-4. [docs/LOCAL_BACKUP.md](docs/LOCAL_BACKUP.md) — bundle training data + plots for your hard drive
-4. [docs/DASA_EVAL_AND_VIZ.md](docs/DASA_EVAL_AND_VIZ.md) — which visualization script to run
+0. **[ROADMAP.md](ROADMAP.md) — active direction & priority (REAL Seqitope escape is the goal; sim is theoretical). Read this first.**
+1. [docs/PIPELINE_QUICKSTART.md](docs/PIPELINE_QUICKSTART.md) — preprocess → train → inference runbook
+2. [docs/LEGACY_CLASSIFICATION_PIPELINE.md](docs/LEGACY_CLASSIFICATION_PIPELINE.md) — pipeline mechanics reference (shared; classification labels are legacy)
+3. [docs/ARTIFACT_LAYOUT.md](docs/ARTIFACT_LAYOUT.md) — plots hub on scratch (`epi4ab/plots/index.html`)
+4. [docs/STORAGE_AND_DRIVES.md](docs/STORAGE_AND_DRIVES.md) — Leonardo work vs scratch vs archive
+5. [docs/LOCAL_BACKUP.md](docs/LOCAL_BACKUP.md) — bundle training data + plots for your hard drive
 
-**Legacy classification pipeline** (`node_label_pi.parquet`, `isInterface` 0/1/2): see [docs/LEGACY_CLASSIFICATION_PIPELINE.md](docs/LEGACY_CLASSIFICATION_PIPELINE.md).
+Historical docs (fork-vs-upstream, dated progress, superseded proposal): [docs/archive/](docs/archive/).
 
 Copy environment template: `.env.example` → `.env` (gitignored). Use `requirements.lock.txt` for pinned deps.
 

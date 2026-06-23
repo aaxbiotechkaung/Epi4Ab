@@ -1,6 +1,12 @@
-# Legacy classification pipeline
+# Pipeline mechanics reference (preprocess → graph → labels → inference)
 
-**Status:** archival. For current regression/DASA work use [PIPELINE_QUICKSTART.md](PIPELINE_QUICKSTART.md).
+> ℹ️ **Shared infrastructure — current.** This file documents the end-to-end pipeline mechanics
+> (preprocessing, graph construction, `node_feature` schema, validation, residue numbering,
+> troubleshooting) that the **real** pipeline reuses. Only the *classification labels*
+> (`node_label_pi.parquet`, `isInterface ∈ {0,1,2}`, cross-entropy) are **legacy** — the real path
+> uses the L2 Seqitope label instead. See [`../ROADMAP.md`](../ROADMAP.md).
+>
+> _(Filename kept as `LEGACY_CLASSIFICATION_PIPELINE.md` for stable links; the content is broader than the name.)_
 
 This document describes the **original Epi4Ab classification pipeline**:
 

@@ -1,5 +1,10 @@
 # Delta-ASA Label Pipeline
 
+> ℹ️ **DASA label = SIM / theoretical (L1).** The ΔASA label itself is a structural proxy, not the
+> real target — see [`../ROADMAP.md`](../ROADMAP.md). **But the resId↔`node_feature` alignment
+> contract and the IEDB/CoV-AbDab literature-AUROC evaluation documented here are SHARED and used by
+> the real L2 Seqitope label.**
+
 This document describes how to generate Delta-ASA labels for antigen residues using a
 swappable ASA backend (`dssp`, `freesasa`, or `biopython_sr`). Downstream parquet schema
 and alignment rules are identical for all engines.

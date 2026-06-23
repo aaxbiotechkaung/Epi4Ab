@@ -1,5 +1,10 @@
 # Phase 1 Regression Pipeline (ProteinMPNN Calibration)
 
+> ℹ️ **ProteinMPNN target = SIM / theoretical (L0).** The ProteinMPNN-NLL target is de-risking only
+> — see [`../ROADMAP.md`](../ROADMAP.md). **But the environment / ESM2 (`use_pretrained`) /
+> offline-cache / preprocessing-gating / train-test-split sections below are SHARED and still apply
+> to the real pipeline.**
+
 This file is the Phase 1 deep-dive.
 
 For a single handoff doc that covers the whole pipeline, send:
@@ -172,4 +177,4 @@ sbatch slurm/train_phase1_proteinmpnn_regression.sbatch
 - `docs/PIPELINE_QUICKSTART.md`: the one-file teammate handoff.
 - `docs/ENVIRONMENT_DEPENDENCIES.md`: cross-check list of deps against actual imports.
 - `requirements.lock.txt`: reproducible install list if a teammate needs to recreate the venv.
-- `docs/PIPELINE_DOCUMENTATION.md`: broader pipeline overview (inference, dashboards, legacy flows).
+- `docs/LEGACY_CLASSIFICATION_PIPELINE.md`: broader pipeline-mechanics overview (inference, dashboards, schemas).

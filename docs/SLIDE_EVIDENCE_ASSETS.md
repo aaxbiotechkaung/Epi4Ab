@@ -28,7 +28,7 @@ Closest existing artifact in-repo:
 Useful supporting docs:
 
 - `EPI4AB_DEEP_DIVE.md`
-- `docs/PIPELINE_DOCUMENTATION.md`
+- `docs/archive/PIPELINE_DOCUMENTATION.md` (archived)
 
 ## Slide 18 - Phase 1 scaled synthetic calibration (Epi4Ab)
 

@@ -1,3 +1,5 @@
+> ⚠️ **ARCHIVED — historical record (pre-real-first transition).** Kept for provenance; not the current plan. See [ROADMAP.md](../../ROADMAP.md).
+
 # Epi4Ab -> Seqitope (Regression) Proposal and Current Implementation
 
 This document describes the current plan (and the parts already implemented) to adapt Epi4Ab from its legacy classification workflow to a Seqitope regression workflow.

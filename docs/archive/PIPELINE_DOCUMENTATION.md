@@ -1,3 +1,5 @@
+> ⚠️ **ARCHIVED — historical record (pre-real-first transition).** Kept for provenance; not the current plan. See [ROADMAP.md](../../ROADMAP.md).
+
 # Epi4Ab Pipeline Documentation
 
 **This file is deprecated.**

@@ -255,5 +255,5 @@ The validation runs automatically and reports any issues without stopping the pi
 
 ## See Also
 
-- [Pipeline Documentation](PIPELINE_DOCUMENTATION.md) - Complete pipeline documentation with diagrams
+- [Pipeline mechanics reference](LEGACY_CLASSIFICATION_PIPELINE.md) - Complete pipeline documentation with diagrams
 - [Validation Script](../scripts/validate_pipeline.py) - Full validation implementation

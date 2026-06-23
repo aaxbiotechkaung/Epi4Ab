@@ -1,3 +1,5 @@
+> ⚠️ **ARCHIVED — historical record (pre-real-first transition).** Kept for provenance; not the current plan. See [ROADMAP.md](../../ROADMAP.md).
+
 # Pipeline Comparison: Fork vs Upstream/Main
 
 ## Executive Summary

@@ -1,3 +1,5 @@
+> ⚠️ **ARCHIVED — historical record (pre-real-first transition).** Kept for provenance; not the current plan. See [ROADMAP.md](../../ROADMAP.md).
+
 # Migration Recommendation: Fork vs Upstream Pipeline
 
 **Date**: 2025-01-XX  
