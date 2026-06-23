@@ -63,3 +63,11 @@ target_column=score
 
 # L2 regresses the RAW (unbounded) Shannon ratio -> identity (do NOT squash to [0,1])
 output_activation=identity
+
+# --- Optional: multi-task auxiliary head (uses the full per-mutation DMS detail; training-only) ---
+# Build the aux target first:  scripts/seqitope/build_seqitope_aux_profile.py
+# Then uncomment the four lines below to add Head B alongside the epitope head:
+# use_aux_head
+# aux_target_file=node_label_seqitope_profile.parquet
+# aux_out_dim=20
+# aux_loss_weight=0.5

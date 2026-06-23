@@ -107,7 +107,7 @@ class GNNNaive(nn.Module):
         if self.use_norm:
             self.norm = normalizer(channel_list[hidden_channel_ind])
 
-    def forward(self, x_struct, x_seq, edgeIndex, edgeAttribute, x_antiberty, ab_padding_mask, token_seq, node_size):
+    def forward(self, x_struct, x_seq, edgeIndex, edgeAttribute, x_antiberty, ab_padding_mask, token_seq, node_size, return_aux=False):
         if self.gradient_attribute:
             atb = torch.flatten(self.attribute_layer(edgeAttribute)).clamp(0)
             # atb = torch.where(atb < 0, 0, atb)
@@ -170,7 +170,9 @@ class GNNResNet(nn.Module):
                  normalizer,
                  use_deep_shallow,
                  shallow_layer,
-                 output_activation='identity'):
+                 output_activation='identity',
+                 use_aux_head=False,
+                 aux_out_dim=20):
         '''
         Parameters:
             in_feature: input dimension
@@ -234,12 +236,15 @@ class GNNResNet(nn.Module):
             layers_list.append(block)
         self.layers = nn.ModuleList(layers_list)
         self.attribute_layer = nn.Linear(3,1, bias=gradient_attribute_with_bias)
-        self.fc_out = nn.Linear(channel_list[hidden_channel_ind], 
+        self.fc_out = nn.Linear(channel_list[hidden_channel_ind],
                                 out_label)
+        # Multi-task auxiliary head (training-only): per-residue per-amino-acid DMS profile.
+        self.use_aux_head = use_aux_head
+        self.fc_aux = nn.Linear(channel_list[hidden_channel_ind], aux_out_dim) if use_aux_head else None
         self.use_norm = normalizer.use_norm
         if self.use_norm:
             self.norm = normalizer(channel_list[hidden_channel_ind])
-    def forward(self, x_struct, x_seq, edgeIndex, edgeAttribute, x_antiberty, ab_padding_mask, token_seq, node_size):
+    def forward(self, x_struct, x_seq, edgeIndex, edgeAttribute, x_antiberty, ab_padding_mask, token_seq, node_size, return_aux=False):
         if self.gradient_attribute:
             atb = torch.flatten(self.attribute_layer(edgeAttribute)).clamp(0)
         else:
@@ -271,6 +276,8 @@ class GNNResNet(nn.Module):
         if self.out_label == 1 and self.output_activation == 'sigmoid':
             out = torch.sigmoid(out)
         assert not out.isnan().any(), f'There is NaN value after fc_out {out}'
+        if return_aux and getattr(self, 'fc_aux', None) is not None:
+            return out, self.fc_aux(x)
         return out
     
 def get_shallow_index(edge_index, attribute, shallow_index):

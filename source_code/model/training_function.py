@@ -24,7 +24,9 @@ class TrainModel:
                  lr_pretrain=None,
                  lr_finetune=None,
                  freeze_gnn_epochs=0,
-                 pearson_loss_weight=1.0):
+                 pearson_loss_weight=1.0,
+                 use_aux_head=False,
+                 aux_loss_weight=0.5):
         self.modelBuild = None
         self.optimizer = None
         self.batch_size = batch_size
@@ -39,10 +41,12 @@ class TrainModel:
         self.lr_finetune = lr_finetune
         self.freeze_gnn_epochs = freeze_gnn_epochs
         self.loss_function_name = loss_function
-        self.loss_function = get_loss_function(loss_function, 
+        self.loss_function = get_loss_function(loss_function,
                                                cross_entropy_weight,
                                                device,
                                                pearson_loss_weight=pearson_loss_weight).to(self.device)
+        self.use_aux_head = use_aux_head
+        self.aux_loss_weight = aux_loss_weight
 
     def set_model(self, modelBuild, optimizer):
         self.modelBuild = modelBuild
@@ -67,17 +71,34 @@ class TrainModel:
 
     def process_modelling(self, data):
         data = data.to(self.device)
-        out = self.modelBuild(data.x, data.x_seq, data.edge_index, data.edge_attr, data.x_ab, 
-                              data.ab_padding_mask,data.feature_token, data.node_size)
+        if getattr(self, 'use_aux_head', False):
+            out, aux_out = self.modelBuild(data.x, data.x_seq, data.edge_index, data.edge_attr, data.x_ab,
+                                           data.ab_padding_mask, data.feature_token, data.node_size, return_aux=True)
+        else:
+            out = self.modelBuild(data.x, data.x_seq, data.edge_index, data.edge_attr, data.x_ab,
+                                  data.ab_padding_mask,data.feature_token, data.node_size)
         assert out.shape[0] == data.y.shape[0], f'Model output and Ground truth have mismatch shape {out.shape} vs. {data.y.shape}, PDBs in batch: {data.pdb_id}'
         if self.loss_function_name == 'mse_pearson':
             loss = self.loss_function(out, data.y, getattr(data, 'batch', None))
         else:
             loss = self.loss_function(out, data.y)
+        if getattr(self, 'use_aux_head', False):
+            loss = loss + self.aux_loss_weight * self._aux_loss(aux_out, getattr(data, 'y_aux', None))
+            del aux_out
         assert not loss.isnan().any(), f'There is NaN value after loss function {loss}'
         item_loss = [loss.item()]
         del out
         return loss, item_loss
+
+    @staticmethod
+    def _aux_loss(aux_pred, y_aux):
+        # masked MSE over residues/amino-acids with available DMS labels (NaN = missing)
+        if y_aux is None:
+            return aux_pred.sum() * 0.0
+        mask = ~torch.isnan(y_aux)
+        if mask.sum() == 0:
+            return aux_pred.sum() * 0.0
+        return ((aux_pred[mask] - y_aux[mask]) ** 2).mean()
     
     def train_model(self, trainData, infoList):
         '''
@@ -183,7 +204,9 @@ def process_training(train_data_raw, train_list_raw, logging, relaxed_train_data
                             lr_pretrain=logging.lr_pretrain,
                             lr_finetune=logging.lr_finetune,
                             freeze_gnn_epochs=logging.freeze_gnn_epochs,
-                            pearson_loss_weight=logging.pearson_loss_weight)
+                            pearson_loss_weight=logging.pearson_loss_weight,
+                            use_aux_head=getattr(logging, 'use_aux_head', False),
+                            aux_loss_weight=getattr(logging, 'aux_loss_weight', 0.5))
     if logging.train_all in ['yes','with_validation']:
         model = choose_model(logging).to(logging.device)
         optimizer_lr = logging.lr_pretrain if logging.freeze_gnn_epochs and logging.freeze_gnn_epochs > 0 else logging.learning_rate

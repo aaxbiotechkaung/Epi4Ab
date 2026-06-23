@@ -342,4 +342,15 @@ def initiate_argument():
     # 4 roc_auc_score,
     # 5 average_precision_score''',
                         default=2, type=int, choices=[0,1,2,3,4,5])
+
+    # Multi-task auxiliary head (L2 addition): predict the full per-amino-acid DMS profile as a
+    # training-only auxiliary target to sharpen the shared representation. Off by default.
+    parser.add_argument('--use_aux_head', action='store_true',
+                        help='Enable the multi-task auxiliary head (per-AA DMS profile). Training-only.')
+    parser.add_argument('--aux_target_file', metavar='', default='node_label_seqitope_profile.parquet',
+                        help='Per-PDB auxiliary target parquet (resId + per-amino-acid columns).')
+    parser.add_argument('--aux_out_dim', metavar='', default=20, type=int,
+                        help='Auxiliary head output dim (number of amino-acid columns).')
+    parser.add_argument('--aux_loss_weight', metavar='', default=0.5, type=float,
+                        help='Weight (lambda) of the auxiliary loss added to the main loss.')
     return parser.parse_args()

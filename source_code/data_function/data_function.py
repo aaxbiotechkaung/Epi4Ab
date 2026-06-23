@@ -78,6 +78,15 @@ def batch_list(pdbList, logging, featureNameDict={}, batchType=None, pretrained_
                 label = torch.tensor(nodeLabel[logging.target_column].to_numpy(), dtype=torch.float)
             else:
                 label = torch.tensor(nodeLabel.isInterface.astype(int).to_numpy().T, dtype=torch.long)
+            if getattr(logging, 'use_aux_head', False):
+                aux_dim = getattr(logging, 'aux_out_dim', 20)
+                aux_path = os.path.join(label_folder, getattr(logging, 'aux_target_file', 'node_label_seqitope_profile.parquet'))
+                if os.path.exists(aux_path):
+                    aux_df = pd.read_parquet(aux_path).set_index('resId').reindex(featureData.resId.to_numpy())
+                    aux_cols = list(aux_df.columns)[:aux_dim]
+                    y_aux = torch.tensor(aux_df[aux_cols].to_numpy(), dtype=torch.float)
+                else:
+                    y_aux = torch.full((featureData.shape[0], aux_dim), float('nan'))
         edgeAttribute = edgeAttribute.abs()
 
         # Edge
@@ -165,18 +174,22 @@ def batch_list(pdbList, logging, featureNameDict={}, batchType=None, pretrained_
         res_short = featureData.resShort.to_numpy()
         new_pdb_list.append(pdbId)
         if not prediction:
-            dataBatch.append(Data(x=feature_struct,
+            data_kwargs = dict(x=feature_struct,
                                 x_seq=x_seq,
                                 x_ab=ab_feature,
-                                y=label, 
+                                y=label,
                                 edge_index=edge,
                                 edge_attr=attribute,
                                 feature_token=feature_token,
-                                ab_padding_mask = ab_padding_mask,
+                                ab_padding_mask=ab_padding_mask,
                                 res_id=res_id,
                                 res_short=res_short,
                                 pdb_id=pdbId,
-                                node_size=torch.tensor([res_id.size(dim=0)])))
+                                node_size=torch.tensor([res_id.size(dim=0)]))
+            if getattr(logging, 'use_aux_head', False):
+                data_kwargs['y_aux'] = y_aux
+                del y_aux
+            dataBatch.append(Data(**data_kwargs))
             del label
         else:
             dataBatch.append(Data(x=feature_struct,

@@ -21,7 +21,7 @@ The architecture is fixed; only the supervision target changes. This is the only
 | **L0 — Calibration** | ProteinMPNN per-residue NLL | SIM / theoretical (de-risk only) | done |
 | **L1 — Structural proxy** | DASA (ΔASA burial), `[0,1]` | SIM / theoretical (de-risk only) | done |
 | **L2 — Real escape (GOAL)** | Seqitope Shannon ratio, per residue | **REAL** | next |
-| **+ Multi-task aux head** | full per-amino-acid DMS profile (training-only) | REAL, *addition* | planned |
+| **+ Multi-task aux head** | full per-amino-acid DMS profile (training-only) | REAL, *addition* | implemented (`--use_aux_head`) |
 
 - **L0/L1** proved the pipeline runs end-to-end (preprocess → per-residue regression → inference).
   They are **not** epitope learning and are kept only as theoretical scaffolding.

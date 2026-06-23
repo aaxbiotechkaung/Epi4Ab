@@ -98,7 +98,9 @@ Activation: LeakyReLU
                         normalizer,
                         logging.use_deep_shallow,
                         logging.shallow_layer,
-                        logging.output_activation)
+                        logging.output_activation,
+                        getattr(logging, 'use_aux_head', False),
+                        getattr(logging, 'aux_out_dim', 20))
     
     else:
         raise TypeError(f'Model {logging.model_name} is not defined.')
