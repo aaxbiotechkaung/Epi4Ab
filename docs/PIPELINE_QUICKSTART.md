@@ -211,13 +211,20 @@ When you have Seqitope labels, do a quick ablation:
 For the detailed explanation (including freeze vs fine-tune / backprop into ESM2), see:
 - `docs/PHASE1_REGRESSION_PIPELINE.md`
 
-## Start Phase 2 (Seqitope)
+## Start L2 (Seqitope, REAL — the goal)
 
-Use the Phase 2 parameters and SLURM wrappers. Same regression head as Phase 1; only labels/activation differ.
+Real per-residue **raw Shannon-ratio** regression. Same regression head as the sim rungs; only
+the labels/activation differ (identity output, MSE+Pearson loss). See `ROADMAP.md`.
 
 ```bash
-PARAMETERS_FILE=parameters_phase2_seqitope_regression.txt OUT_BASE=<.../upstream_preprocess_autodetect/<RUN_TAG>> METADATA_OK=<your seqitope metadata csv> sbatch slurm/validate_seqitope.sbatch
+# 1. Build the real L2 label from a Seqitoper result table (per PDB):
+python scripts/seqitope/build_seqitope_labels.py \
+  --seqitope_table <Epitope_Mapping_Results.xlsx> \
+  --nodes_edges_dir <OUT_BASE>/nodes_edges --pdb_id <pdb_id>
 
-# Training (after labels available)
-sbatch slurm/train_phase1_proteinmpnn_regression.sbatch   # reuse epi_graph with Phase 2 params (mse + sigmoid + target_type=seqitope)
+# 2. Validate:
+PARAMETERS_FILE=parameters_L2_seqitope.txt OUT_BASE=<.../upstream_preprocess_autodetect/<RUN_TAG>> METADATA_OK=<your seqitope metadata csv> sbatch slurm/validate_seqitope.sbatch
+
+# 3. Train (reuses the regression driver with L2 params: identity + mse_pearson + target_type=seqitope):
+PARAMETERS_FILE=parameters_L2_seqitope.txt sbatch slurm/train_phase1_proteinmpnn_regression.sbatch
 ```
